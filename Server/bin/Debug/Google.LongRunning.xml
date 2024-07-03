@@ -1886,5 +1886,15 @@
             <paramref name="services"/> are used.
             </param>
         </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionExtensions.AddOperationsClient(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{System.IServiceProvider,Google.LongRunning.OperationsClientBuilder})">
+            <summary>Adds a singleton <see cref="T:Google.LongRunning.OperationsClient"/> to <paramref name="services"/>.</summary>
+            <param name="services">
+            The service collection to add the client to. The services are used to configure the client when requested.
+            </param>
+            <param name="action">
+            An optional action to invoke on the client builder. This is invoked before services from
+            <paramref name="services"/> are used.
+            </param>
+        </member>
     </members>
 </doc>

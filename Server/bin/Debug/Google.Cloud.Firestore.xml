@@ -1651,7 +1651,7 @@
         </member>
         <member name="T:Google.Cloud.Firestore.FirestoreDocumentUpdateTimestampAttribute">
             <summary>
-            Attribute indicating that a property should be populated with the read timestamp from a Firestore document snapshot.
+            Attribute indicating that a property should be populated with the update timestamp from a Firestore document snapshot.
             </summary>
             <remarks>
             This attribute must only be applied to properties of <see cref="T:System.DateTime"/>, <see cref="T:System.DateTimeOffset"/>, <see cref="T:Google.Cloud.Firestore.Timestamp" />,
@@ -3285,6 +3285,43 @@
             The update time as exposed by the server. This can be used to create
             a precondition using <see cref="M:Google.Cloud.Firestore.Precondition.LastUpdated(Google.Cloud.Firestore.Timestamp)"/>.
             </summary>
+        </member>
+        <member name="T:Microsoft.Extensions.DependencyInjection.ServiceCollectionExtensions">
+            <summary>
+            Provides extension methods to configure dependency injection with Firestore.
+            </summary>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionExtensions.AddFirestoreDb(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{Google.Cloud.Firestore.FirestoreDbBuilder})">
+            <summary>
+            Adds a singleton <see cref="T:Google.Cloud.Firestore.FirestoreDb"/> to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> as customized by the <paramref name="action"/>.
+            </summary>
+            <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the singleton client to.</param>
+            <param name="action">
+            An action to invoke on the <see cref="T:Google.Cloud.Firestore.FirestoreDbBuilder"/> for configuring the <see cref="T:Google.Cloud.Firestore.FirestoreDb"/>.
+            This is invoked before <paramref name="services"/> are used.
+            Must not be null and must set at least <see cref="P:Google.Cloud.Firestore.FirestoreDbBuilder.ProjectId"/>.
+            </param>
+            <returns>The updated <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, for method chaining.</returns>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionExtensions.AddFirestoreDb(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.Action{System.IServiceProvider,Google.Cloud.Firestore.FirestoreDbBuilder})">
+            <summary>
+            Adds a singleton <see cref="T:Google.Cloud.Firestore.FirestoreDb"/> to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> as customized by the <paramref name="action"/>.
+            </summary>
+            <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the singleton client to.</param>
+            <param name="action">
+            An action to invoke on the <see cref="T:Google.Cloud.Firestore.FirestoreDbBuilder"/> for configuring the <see cref="T:Google.Cloud.Firestore.FirestoreDb"/>.
+            This is invoked before <paramref name="services"/> are used.
+            Must not be null and must set at least <see cref="P:Google.Cloud.Firestore.FirestoreDbBuilder.ProjectId"/>.
+            </param>
+            <returns>The updated <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, for method chaining.</returns>
+        </member>
+        <member name="M:Microsoft.Extensions.DependencyInjection.ServiceCollectionExtensions.AddFirestoreDb(Microsoft.Extensions.DependencyInjection.IServiceCollection,System.String)">
+            <summary>
+            Adds a singleton <see cref="T:Google.Cloud.Firestore.FirestoreDb"/> for with the specified project ID, using default settings to the <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>.
+            </summary>
+            <param name="services">The <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/> to add the singleton client to.</param>
+            <param name="projectId">The project ID. Must not be null.</param>
+            <returns>The updated <see cref="T:Microsoft.Extensions.DependencyInjection.IServiceCollection"/>, for method chaining.</returns>
         </member>
     </members>
 </doc>

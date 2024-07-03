@@ -666,12 +666,12 @@
             Should only check this property when holding the move next lock.
             </summary>
         </member>
-        <member name="T:Grpc.Net.Client.Internal.NtDll">
+        <member name="T:Grpc.Net.Client.Internal.Native">
             <summary>
             Types for calling RtlGetVersion. See https://www.pinvoke.net/default.aspx/ntdll/RtlGetVersion.html
             </summary>
         </member>
-        <member name="F:Grpc.Net.Client.Internal.NtDll.NTSTATUS.STATUS_SUCCESS">
+        <member name="F:Grpc.Net.Client.Internal.Native.NTSTATUS.STATUS_SUCCESS">
             <summary>
             The operation completed successfully. 
             </summary>
